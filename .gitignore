@@ -1,0 +1,22 @@
+# Maxfiy sozlamalar: token va baza manzili hech qachon repoga tushmasin
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# IDE / OS
+.idea/
+.vscode/
+.mcp.json
+.DS_Store
+
+# Loglar va lokal bazalar
+*.log
+*.db
+*.sqlite3
