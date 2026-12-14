@@ -1,0 +1,12 @@
+.env
+.env.*
+.git
+.venv
+venv
+__pycache__
+*.pyc
+.idea
+.vscode
+.mcp.json
+*.log
+tests
