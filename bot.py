@@ -70,7 +70,7 @@ async def main() -> None:
     if not ADMIN_IDS:
         logger.warning("ADMIN_IDS bo'sh: admin buyruqlari ishlamaydi.")
 
-    await init_pool()
+    await init_pool(attempts=6, delay=2.0)   # ~30s gacha kutadi
     await init_db()
 
     bot = Bot(BOT_TOKEN, default=DefaultBotProperties())
