@@ -29,6 +29,9 @@ class ParseEpisodeTest(unittest.TestCase):
         self.check("Squid Game 2-mavsum 3-qism", "Squid Game", 2, 3)
         self.check("Игра престолов\nСезон 2 серия 5", "Игра престолов", 2, 5)
         self.check("Ivan va Bo'ri 6-qism", "Ivan va Bo'ri", 1, 6)
+        # Haqiqiy Kino MOZ nomi: raqam ham nomda, ham "8-qism" da
+        self.check("🎬 Biz Barchamiz O'likmiz 8 📂 1-fasl 8-qism",
+                   "Biz Barchamiz O'likmiz", 1, 8)
 
     def test_aliases(self):
         self.check("Qasoskorlar | Avengers 2", "Qasoskorlar", 1, 2, ["Avengers"])
@@ -47,6 +50,7 @@ class ParseEpisodeTest(unittest.TestCase):
     def test_series_name(self):
         self.assertEqual(series_name("Jigar 3"), ("Jigar", 3))
         self.assertEqual(series_name("Jigar 3", 7), ("Jigar 3", 7))
+        self.assertEqual(series_name("Jigar 3", 3), ("Jigar", 3))
         self.assertEqual(series_name("Wonder Man - S01E03 - X"), ("Wonder Man", None))
 
 

@@ -55,10 +55,12 @@ def series_name(title: str, episode: Optional[int] = None) -> tuple[str, Optiona
     t = _MARKERS.sub(" ", t)
     t = re.sub(r"\s+", " ", t).strip(_EDGE_JUNK + " ")
 
-    if episode is None:
-        m = _TRAILING_NUM.search(t)
-        if m and t[: m.start()].strip(_EDGE_JUNK):
-            episode = int(m.group(1))
+    m = _TRAILING_NUM.search(t)
+    if m and t[: m.start()].strip(_EDGE_JUNK):
+        n = int(m.group(1))
+        # "Jigar 3" -> qism 3; "O'likmiz 8 📂 1-fasl 8-qism" -> takroriy 8 ham ketadi
+        if episode is None or n == episode:
+            episode = n
             t = t[: m.start()].strip(_EDGE_JUNK + " ")
 
     return t, episode
